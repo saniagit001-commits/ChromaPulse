@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GridLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:columnCount="2"
+    android:rowCount="3">
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardPlay"
+        style="@style/ModuleCard"
+        android:layout_columnWeight="1">
+        <LinearLayout style="@style/ModuleContent">
+            <ImageView
+                style="@style/ModuleIcon"
+                android:contentDescription="@string/module_play"
+                android:src="@android:drawable/ic_media_play" />
+            <TextView
+                style="@style/ModuleLabel"
+                android:text="@string/module_play" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardScores"
+        style="@style/ModuleCard"
+        android:layout_columnWeight="1">
+        <LinearLayout style="@style/ModuleContent">
+            <ImageView
+                style="@style/ModuleIcon"
+                android:contentDescription="@string/module_scores"
+                android:src="@android:drawable/ic_menu_sort_by_size" />
+            <TextView
+                style="@style/ModuleLabel"
+                android:text="@string/module_scores" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardMode"
+        style="@style/ModuleCard"
+        android:layout_columnWeight="1">
+        <LinearLayout style="@style/ModuleContent">
+            <ImageView
+                style="@style/ModuleIcon"
+                android:contentDescription="@string/module_mode"
+                android:src="@android:drawable/ic_menu_preferences" />
+            <TextView
+                style="@style/ModuleLabel"
+                android:text="@string/module_mode" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardStats"
+        style="@style/ModuleCard"
+        android:layout_columnWeight="1">
+        <LinearLayout style="@style/ModuleContent">
+            <ImageView
+                style="@style/ModuleIcon"
+                android:contentDescription="@string/module_stats"
+                android:src="@android:drawable/ic_menu_info_details" />
+            <TextView
+                style="@style/ModuleLabel"
+                android:text="@string/module_stats" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardHelp"
+        style="@style/ModuleCard"
+        android:layout_columnWeight="1">
+        <LinearLayout style="@style/ModuleContent">
+            <ImageView
+                style="@style/ModuleIcon"
+                android:contentDescription="@string/module_help"
+                android:src="@android:drawable/ic_menu_help" />
+            <TextView
+                style="@style/ModuleLabel"
+                android:text="@string/module_help" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardProfile"
+        style="@style/ModuleCard"
+        android:layout_columnWeight="1">
+        <LinearLayout style="@style/ModuleContent">
+            <ImageView
+                style="@style/ModuleIcon"
+                android:contentDescription="@string/module_profile"
+                android:src="@android:drawable/ic_menu_myplaces" />
+            <TextView
+                style="@style/ModuleLabel"
+                android:text="@string/module_profile" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+</GridLayout>

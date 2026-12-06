@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <color name="primary">#3F51B5</color>
+    <color name="background">#FFFFFF</color>
+    <color name="card_bg">#F1F3F9</color>
+    <color name="text_primary">#212121</color>
+    <color name="text_hint">#757575</color>
+    <color name="button_text">#FFFFFF</color>
+
+    <color name="game_red">#F44336</color>
+    <color name="game_blue">#2196F3</color>
+    <color name="game_green">#4CAF50</color>
+    <color name="game_yellow">#FFEB3B</color>
+    <color name="game_stage">#263238</color>
+</resources>

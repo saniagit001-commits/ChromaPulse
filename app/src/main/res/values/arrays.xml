@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="rules">
+        <item>A color name appears in a different ink color.</item>
+        <item>Word mode: tap the color the word SAYS.</item>
+        <item>Ink mode: tap the color the word is WRITTEN in.</item>
+        <item>You start with 3 lives.</item>
+        <item>A wrong tap or a timeout costs one life.</item>
+        <item>The timer gets shorter after every correct answer.</item>
+        <item>Change the mode from the Dashboard.</item>
+    </string-array>
+</resources>

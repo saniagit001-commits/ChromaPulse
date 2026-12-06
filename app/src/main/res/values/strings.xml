@@ -1,0 +1,109 @@
+<resources>
+    <string name="app_name">Chroma Pulse</string>
+    <string name="splash_tagline">Train your brain. Beat the colors.</string>
+
+    <!-- Titles -->
+    <string name="login_title">Welcome to Chroma Pulse</string>
+    <string name="register_title">Create Account</string>
+    <string name="forgot_title">Forgot Password</string>
+    <string name="forgot_desc">Enter your email and we will send you a recovery link.</string>
+    <string name="reset_title">Reset Password</string>
+    <string name="dashboard_title">Dashboard</string>
+    <string name="profile_title">My Profile</string>
+    <string name="scores_title">Score History</string>
+    <string name="howto_title">How to Play</string>
+
+    <!-- Hints -->
+    <string name="hint_name">Full name</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Password</string>
+    <string name="hint_confirm_password">Confirm password</string>
+    <string name="hint_new_password">New password</string>
+    <string name="hint_player">Player name</string>
+
+    <!-- Buttons and links -->
+    <string name="btn_login">Login</string>
+    <string name="btn_register">Register</string>
+    <string name="btn_send_link">Send Recovery Link</string>
+    <string name="btn_reset">Reset Password</string>
+    <string name="btn_logout">Logout</string>
+    <string name="link_register">Don\'t have an account? Register</string>
+    <string name="link_forgot">Forgot Password?</string>
+    <string name="link_login">Already have an account? Login</string>
+    <string name="demo_hint">Demo: user@test.com / 123456</string>
+
+    <!-- Dashboard modules -->
+    <string name="module_play">Play</string>
+    <string name="module_scores">Scores</string>
+    <string name="module_mode">Mode</string>
+    <string name="module_stats">Stats</string>
+    <string name="module_help">How to Play</string>
+    <string name="module_profile">Profile</string>
+
+    <!-- Messages and errors -->
+    <string name="welcome_user">Welcome, %1$s</string>
+    <string name="err_name_required">Name is required</string>
+    <string name="err_email_invalid">Enter a valid email address</string>
+    <string name="err_password_short">Password must be at least 6 characters</string>
+    <string name="err_password_mismatch">Passwords do not match</string>
+    <string name="err_invalid_login">Invalid email or password</string>
+    <string name="err_player_required">Player name is required</string>
+    <string name="msg_registered">Registration successful. Please login.</string>
+    <string name="msg_recovery_sent">Recovery link sent (simulated)</string>
+    <string name="msg_password_reset">Password changed. Please login.</string>
+    <string name="msg_coming_soon">%1$s module coming soon</string>
+    <string name="msg_player_updated">Player name updated</string>
+    <string name="msg_score_deleted">Score deleted</string>
+    <string name="msg_scores_cleared">All scores cleared</string>
+    <string name="msg_mode_saved">Mode saved</string>
+
+    <!-- Navigation drawer -->
+    <string name="drawer_open">Open drawer</string>
+    <string name="drawer_close">Close drawer</string>
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_play">Play Game</string>
+    <string name="nav_scores">Scores</string>
+    <string name="nav_help">How to Play</string>
+    <string name="nav_profile">Profile</string>
+    <string name="nav_logout">Logout</string>
+
+    <!-- Menus and tabs -->
+    <string name="action_play">Play Game</string>
+    <string name="action_clear">Clear All Scores</string>
+    <string name="edit">Edit</string>
+    <string name="delete">Delete</string>
+    <string name="edit_player">Edit Player Name</string>
+    <string name="view_details">View Details</string>
+    <string name="share_score">Share Score</string>
+    <string name="save">Save</string>
+    <string name="tab_all">All</string>
+    <string name="tab_top">Top 5</string>
+
+    <!-- Scores -->
+    <string name="empty_scores">No scores yet. Play a game!</string>
+    <string name="score_points">%1$d pts</string>
+    <string name="score_meta">%1$s mode • %2$s</string>
+    <string name="details_text">Player: %1$s\nScore: %2$d\nMode: %3$s\nDate: %4$s</string>
+    <string name="share_text">I scored %1$d in Chroma Pulse (%2$s mode)!</string>
+
+    <!-- Game -->
+    <string name="game_score">Score: %1$d</string>
+    <string name="game_lives">Lives: %1$d</string>
+    <string name="instr_word">Tap the color the WORD says</string>
+    <string name="instr_ink">Tap the INK color of the word</string>
+    <string name="btn_red">RED</string>
+    <string name="btn_blue">BLUE</string>
+    <string name="btn_green">GREEN</string>
+    <string name="btn_yellow">YELLOW</string>
+    <string name="game_over">Game Over</string>
+    <string name="final_score">Your score: %1$d\nBest score: %2$d</string>
+    <string name="play_again">Play Again</string>
+    <string name="close">Close</string>
+
+    <!-- Mode and stats dialogs -->
+    <string name="mode_title">Choose game mode</string>
+    <string name="mode_word">Word mode: tap the color the word says</string>
+    <string name="mode_ink">Ink mode: tap the color of the ink</string>
+    <string name="stats_title">Your Stats</string>
+    <string name="stats_message">Games played: %1$d\nBest score: %2$d</string>
+</resources>
