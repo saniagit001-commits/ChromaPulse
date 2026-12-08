@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:checkableBehavior="single">
+        <item android:id="@+id/nav_dashboard"
+            android:icon="@android:drawable/ic_menu_agenda"
+            android:title="@string/nav_dashboard" />
+        <item android:id="@+id/nav_play"
+            android:icon="@android:drawable/ic_media_play"
+            android:title="@string/nav_play" />
+        <item android:id="@+id/nav_scores"
+            android:icon="@android:drawable/ic_menu_sort_by_size"
+            android:title="@string/nav_scores" />
+        <item android:id="@+id/nav_help"
+            android:icon="@android:drawable/ic_menu_help"
+            android:title="@string/nav_help" />
+        <item android:id="@+id/nav_profile"
+            android:icon="@android:drawable/ic_menu_myplaces"
+            android:title="@string/nav_profile" />
+        <item android:id="@+id/nav_logout"
+            android:icon="@android:drawable/ic_lock_power_off"
+            android:title="@string/nav_logout" />
+    </group>
+</menu>

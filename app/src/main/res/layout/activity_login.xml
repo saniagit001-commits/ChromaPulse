@@ -24,12 +24,14 @@
     <EditText
         android:id="@+id/etEmail"
         style="@style/AppInput"
+        android:autofillHints=""
         android:hint="@string/hint_email"
         android:inputType="textEmailAddress" />
 
     <EditText
         android:id="@+id/etPassword"
         style="@style/AppInput"
+        android:autofillHints=""
         android:hint="@string/hint_password"
         android:inputType="textPassword" />
 
