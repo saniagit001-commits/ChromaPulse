@@ -1,6 +1,7 @@
 package com.example.chromapulse;
 
 import android.animation.ObjectAnimator;
+import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.os.CountDownTimer;
@@ -156,8 +157,24 @@ public class GameActivity extends AppCompatActivity {
 
     private void endGame() {
         gameOver = true;
+        int previousBest = db.getBest();                           // best BEFORE this game
         db.addScore(userName, score, mode == 0 ? "Word" : "Ink"); // saved to SQLite
         int best = db.getBest();
+
+        final Context app = getApplicationContext();
+
+        // Alert 1: new high score
+        if (score > previousBest) {
+            NotificationHelper.show(app, "New high score!", "You scored " + score);
+        }
+
+        // Upload waiting scores to the cloud, then Alert 2: synced
+        SyncManager.syncPending(app, (ok, bad) -> {
+            if (ok > 0) {
+                NotificationHelper.show(app, "Scores synced",
+                        ok + " score(s) uploaded to the cloud");
+            }
+        });
 
         new AlertDialog.Builder(this)
                 .setTitle(R.string.game_over)

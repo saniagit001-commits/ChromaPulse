@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:columnCount="2"
-    android:rowCount="3">
+    android:rowCount="4">
 
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/cardPlay"
@@ -93,6 +93,21 @@
             <TextView
                 style="@style/ModuleLabel"
                 android:text="@string/module_profile" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardWeb"
+        style="@style/ModuleCard"
+        android:layout_columnWeight="1">
+        <LinearLayout style="@style/ModuleContent">
+            <ImageView
+                style="@style/ModuleIcon"
+                android:contentDescription="@string/module_web"
+                android:src="@android:drawable/ic_menu_compass" />
+            <TextView
+                style="@style/ModuleLabel"
+                android:text="@string/module_web" />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 </GridLayout>

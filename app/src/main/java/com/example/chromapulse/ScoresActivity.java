@@ -1,5 +1,6 @@
 package com.example.chromapulse;
 
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.ContextMenu;
@@ -98,6 +99,9 @@ public class ScoresActivity extends AppCompatActivity {
             intent.putExtra("email", userEmail);
             startActivity(intent);
             return true;
+        } else if (id == R.id.action_sync) {
+            syncNow();
+            return true;
         } else if (id == R.id.action_clear) {
             db.clearAll();
             loadScores();
@@ -116,6 +120,23 @@ public class ScoresActivity extends AppCompatActivity {
             return true;
         }
         return super.onOptionsItemSelected(item);
+    }
+
+    // ---------- CLOUD SYNC (the "Sync now" menu item) ----------
+    private void syncNow() {
+        final Context app = getApplicationContext();
+        SyncManager.syncPending(app, (ok, bad) -> {
+            if (bad > 0) {
+                Toast.makeText(app, R.string.msg_sync_offline, Toast.LENGTH_SHORT).show();
+            } else if (ok == 0) {
+                Toast.makeText(app, R.string.msg_sync_none, Toast.LENGTH_SHORT).show();
+            } else {
+                Toast.makeText(app, app.getString(R.string.msg_sync_done, ok),
+                        Toast.LENGTH_SHORT).show();
+                NotificationHelper.show(app, "Scores synced",
+                        ok + " score(s) uploaded to the cloud");
+            }
+        });
     }
 
     // ---------- CONTEXT MENU (long press a row) ----------

@@ -106,4 +106,15 @@
     <string name="mode_ink">Ink mode: tap the color of the ink</string>
     <string name="stats_title">Your Stats</string>
     <string name="stats_message">Games played: %1$d\nBest score: %2$d</string>
+
+    <string name="web_url_hint">Enter URL or search</string>
+    <string name="web_go">Go</string>
+
+    <string name="module_web">Web</string>
+    <string name="nav_web_title">Web Browser</string>
+
+    <string name="action_sync">Sync now</string>
+    <string name="msg_sync_done">%1$d score(s) synced to the cloud</string>
+    <string name="msg_sync_offline">Offline - will retry later</string>
+    <string name="msg_sync_none">Everything is already synced</string>
 </resources>

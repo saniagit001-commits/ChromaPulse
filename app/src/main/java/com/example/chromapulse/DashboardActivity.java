@@ -1,7 +1,10 @@
 package com.example.chromapulse;
 
+import android.Manifest;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.MenuItem;
 import android.view.View;
@@ -59,6 +62,7 @@ public class DashboardActivity extends AppCompatActivity {
                     getOnBackPressedDispatcher().onBackPressed();
                 }
             }
+
         });
 
         ((TextView) findViewById(R.id.tvWelcome))
@@ -71,6 +75,13 @@ public class DashboardActivity extends AppCompatActivity {
         findViewById(R.id.cardStats).setOnClickListener(v -> showStats());
         findViewById(R.id.cardHelp).setOnClickListener(v -> open(HowToPlayActivity.class));
         findViewById(R.id.cardProfile).setOnClickListener(v -> open(ProfileActivity.class));
+        findViewById(R.id.cardWeb).setOnClickListener(v -> open(WebActivity.class));
+
+        // Android 13+: ask permission to show notifications
+        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(
+                Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 100);
+        }
     }
 
     @Override
@@ -89,6 +100,8 @@ public class DashboardActivity extends AppCompatActivity {
             open(HowToPlayActivity.class);
         } else if (id == R.id.nav_profile) {
             open(ProfileActivity.class);
+        } else if (id == R.id.nav_web) {
+            open(WebActivity.class);
         } else if (id == R.id.nav_logout) {
             Intent intent = new Intent(this, LoginActivity.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);

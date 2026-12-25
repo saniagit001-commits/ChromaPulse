@@ -16,7 +16,7 @@ import java.util.Locale;
 public class ScoreDbHelper extends SQLiteOpenHelper {
 
     private static final String DB_NAME = "chromapulse.db";
-    private static final int DB_VERSION = 1;
+    private static final int DB_VERSION = 2;
     private static final String TABLE = "scores";
 
     public ScoreDbHelper(Context context) {
@@ -30,7 +30,8 @@ public class ScoreDbHelper extends SQLiteOpenHelper {
                 + "player TEXT NOT NULL, "
                 + "score INTEGER NOT NULL, "
                 + "mode TEXT, "
-                + "date TEXT)");
+                + "date TEXT, "
+                + "synced INTEGER DEFAULT 0)");
         // Sample rows so the list is not empty the first time
         insert(db, "Demo Player", 12, "Word", "01 Dec 2026, 10:00");
         insert(db, "Demo Player", 7, "Ink", "01 Dec 2026, 10:10");
@@ -39,8 +40,10 @@ public class ScoreDbHelper extends SQLiteOpenHelper {
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        db.execSQL("DROP TABLE IF EXISTS " + TABLE);
-        onCreate(db);
+        // Version 2 adds the "synced" flag. Old scores are kept.
+        if (oldVersion < 2) {
+            db.execSQL("ALTER TABLE " + TABLE + " ADD COLUMN synced INTEGER DEFAULT 0");
+        }
     }
 
     private void insert(SQLiteDatabase db, String player, int score, String mode, String date) {
@@ -103,5 +106,49 @@ public class ScoreDbHelper extends SQLiteOpenHelper {
         }
         c.close();
         return list;
+    }
+
+    // ---------- CLOUD SYNC ----------
+    /** One score waiting to be uploaded. */
+    public static class Pending {
+        public long id;
+        public String player;
+        public int score;
+        public String mode;
+        public String date;
+    }
+
+    /** Scores not uploaded yet (the 3 demo rows are skipped). */
+    public List<Pending> getUnsynced() {
+        List<Pending> list = new ArrayList<>();
+        Cursor c = getReadableDatabase().rawQuery(
+                "SELECT id, player, score, mode, date FROM " + TABLE
+                        + " WHERE synced = 0 AND player <> 'Demo Player'", null);
+        while (c.moveToNext()) {
+            Pending p = new Pending();
+            p.id = c.getLong(0);
+            p.player = c.getString(1);
+            p.score = c.getInt(2);
+            p.mode = c.getString(3);
+            p.date = c.getString(4);
+            list.add(p);
+        }
+        c.close();
+        return list;
+    }
+
+    public void markSynced(long id) {
+        getWritableDatabase().execSQL(
+                "UPDATE " + TABLE + " SET synced = 1 WHERE id = ?", new Object[]{id});
+    }
+
+    public int getUnsyncedCount() {
+        Cursor c = getReadableDatabase().rawQuery(
+                "SELECT COUNT(*) FROM " + TABLE
+                        + " WHERE synced = 0 AND player <> 'Demo Player'", null);
+        int n = 0;
+        if (c.moveToFirst()) n = c.getInt(0);
+        c.close();
+        return n;
     }
 }
