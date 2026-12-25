@@ -1,80 +1,110 @@
-# Chroma Pulse : Common Screens
+# Chroma Pulse
 
-Android application (Java + XML) for the *Android Application Development* course.
-It implements the common screens found in most apps: splash, authentication,
-password recovery, a dashboard of modules and a user profile. Authentication and
-password recovery are simulated locally, so no backend is required.
+Android application (Java + XML) built for the *Android Application Development* course.
+**Chroma Pulse** is a Stroop-effect colour game: a colour name appears in a different ink
+colour and the player must tap the correct colour before the timer runs out.
 
-## Implemented Screens
+The project grows across three assignments, and this repository contains all of them:
 
-| Screen | Layout used | What it does |
+| Assignment | Topic | Status |
 |---|---|---|
-| Splash | ConstraintLayout | Shows the logo and app name, then opens Login after 2 seconds |
-| Login | LinearLayout | Email and password, Login button, links to Register and Forgot Password |
-| Register | LinearLayout in a ScrollView | Name, email, password, confirm password with validation |
-| Forgot Password | ConstraintLayout | Accepts an email and simulates sending a recovery link |
-| Reset Password | LinearLayout | New password and confirm password with validation |
-| Dashboard | GridLayout | Main modules as cards (icon + text): Play, Scores, Mode, Stats, How to Play, Profile |
-| Profile | ConstraintLayout | Shows the user's name and email, with a Logout button |
+| 1 | Feasibility study | Submitted as a document |
+| 2 | Common screens (splash, login, register, password recovery, dashboard, profile) | Done |
+| 3 | Adapters, data integration, menus, tabs and navigation drawer | Done |
 
-## Features
+---
 
-- **Input validation:** valid email format, password of at least 6 characters,
-  non-empty name, and confirm password must match. Errors appear on the field.
-- **Simulated authentication:** demo account plus accounts created on the Register
-  screen, saved locally with `SharedPreferences`.
-- **Simulated password recovery:** a Toast confirms the "recovery link", then the
-  Reset Password screen saves the new password.
-- **Appropriate input controls:** `textEmailAddress`, `textPassword` and
-  `textPersonName` input types.
-- **Resources:** all text in `strings.xml`, default colours in `values/colors.xml`
-  and dark-mode colours in `values-night/colors.xml`, reusable `styles.xml`,
-  vector logo drawable.
-- **Layouts:** LinearLayout, GridLayout and ConstraintLayout are all used.
-- **Navigation:** explicit Intents between all Activities; user data is passed with
-  Intent extras; Logout clears the back stack so Back cannot return to a logged-in screen.
+## Assignment 3: New Features
 
-## Demo Login
+### Adapters
 
-| Email | Password |
-|---|---|
-| `user@test.com` | `123456` |
+| Adapter | Type | Where | Why |
+|---|---|---|---|
+| `ArrayAdapter<String>` with `simple_list_item_1` | **Default** | How to Play screen (`HowToPlayActivity`) | Each row is one plain line of text |
+| `ScoreAdapter extends BaseAdapter` with `item_score.xml` | **Custom** | Score History screen (`ScoresActivity`) | Each row has a name, mode and date, points and a menu button; uses the ViewHolder pattern |
+
+### Data sources
+
+| Data | Source | Class / file |
+|---|---|---|
+| Score history (create, read, update, delete) | **SQLite** database `chromapulse.db`, table `scores` | `ScoreDbHelper`, model `Score` |
+| Game rules list | String-array resource | `res/values/arrays.xml` |
+| Registered users, selected game mode | SharedPreferences | `LoginActivity`, `RegisterActivity`, `DashboardActivity` |
+
+The database is seeded with 3 demo scores, and every finished game is saved automatically
+by `GameActivity`.
+
+### Menus
+
+| Menu | How to open it | Actions | Resource |
+|---|---|---|---|
+| **Options menu** | Toolbar of the Score History screen | Play Game, Clear All Scores, Profile, Logout | `menu_options.xml` |
+| **Context menu** | Long-press a score row | Edit player name, Delete | `menu_context.xml` |
+| **Popup menu** | Tap the arrow button on a score row | View Details, Share Score | `menu_popup.xml` |
+
+### Navigation
+
+- **Tabs** (`TabLayout`) on the Score History screen: **All** (newest first) and **Top 5**
+  (highest scores, `ORDER BY score DESC LIMIT 5`).
+- **Navigation drawer** (`DrawerLayout` + `NavigationView`) on the Dashboard: Dashboard,
+  Play Game, Scores, How to Play, Profile, Logout. The header shows the user's name and email.
+
+### The game
+
+- Word mode (tap the colour the word says) and Ink mode (tap the colour of the ink), chosen from the Dashboard.
+- 3 lives, a countdown timer that gets shorter after each correct answer, pulse and shake animations.
+- When the lives run out, the score is saved to SQLite and the Game Over dialog shows the score and best score.
+
+---
 
 ## Navigation Flow
 
 ```
-Splash -> Login -> Dashboard -> Profile -> Logout -> Login
-          |
-          +-> Register -> (back to) Login
-          |
-          +-> Forgot Password -> Reset Password -> Login
+Splash -> Login -> Dashboard (navigation drawer)
+                     |- Play -> Game -> (score saved) -> Score History
+                     |- Scores -> Score History: tabs (All / Top 5), options, context and popup menus
+                     |- Mode (dialog)
+                     |- Stats (dialog)
+                     |- How to Play (default adapter list)
+                     '- Profile -> Logout -> Login
+
+Login -> Register -> Login
+Login -> Forgot Password -> Reset Password -> Login
 ```
 
-## Project Structure
+## Assignment 2 Features (still working)
+
+- Splash, Login, Register, Forgot Password, Reset Password, Dashboard (card grid), Profile.
+- Input validation, simulated authentication and password recovery.
+- Default and night-mode resources; LinearLayout, GridLayout and ConstraintLayout.
+- Explicit Intents for all navigation.
+
+**Demo login:** `user@test.com` / `123456`
+
+## Project Structure (new in Assignment 3)
 
 ```
 app/src/main/
 ├── java/com/example/chromapulse/
-│   ├── SplashActivity.java
-│   ├── LoginActivity.java
-│   ├── RegisterActivity.java
-│   ├── ForgotPasswordActivity.java
-│   ├── ResetPasswordActivity.java
-│   ├── DashboardActivity.java
-│   └── ProfileActivity.java
+│   ├── Score.java              model
+│   ├── ScoreDbHelper.java      SQLite data source
+│   ├── ScoreAdapter.java       custom adapter
+│   ├── ScoresActivity.java     tabs + options, context and popup menus
+│   ├── HowToPlayActivity.java  default adapter
+│   ├── GameActivity.java       the game
+│   └── DashboardActivity.java  card grid + navigation drawer
 └── res/
-    ├── layout/    (activity_*.xml, layout_module_grid.xml)
-    ├── values/    (strings.xml, colors.xml, styles.xml)
-    ├── values-night/ (colors.xml)
-    └── drawable/  (ic_logo.xml)
+    ├── menu/    menu_options, menu_context, menu_popup, menu_drawer
+    ├── layout/  activity_scores, item_score, activity_how_to_play, activity_game, nav_header
+    └── values/  arrays.xml, strings.xml, colors.xml (+ night), styles.xml
 ```
 
 ## How to Run
 
-1. Clone the repository: `git clone https://github.com/saniagit001-commits/ChromaPulse.git`
-2. Open it in Android Studio and wait for the Gradle sync.
-3. Run the `app` configuration on an emulator or a device (Min SDK 24).
+1. `git clone https://github.com/saniagit001-commits/ChromaPulse.git`
+2. Open the folder in Android Studio and wait for the Gradle sync.
+3. Run the `app` configuration on an emulator or device (Min SDK 24).
 
 ## Tech
 
-Java, XML, Android Studio, Material Components, SharedPreferences.
+Java, XML, Android Studio, Material Components, SQLite, SharedPreferences.
